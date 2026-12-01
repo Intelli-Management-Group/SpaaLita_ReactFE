@@ -10,8 +10,8 @@
  * VITE_API_URL      - optional: host that serves uploaded files (/uploads/...).
  *                     Defaults to VITE_API_BASE_URL without the trailing /api.
  */
-// const PRODUCTION_API_BASE_URL = 'https://backend.spaalita.intellimanagement.com/api/';
-const PRODUCTION_API_BASE_URL = 'http://127.0.0.1:8000/api/';
+const PRODUCTION_API_BASE_URL = 'https://backend.spaalita.intellimanagement.com/api/';
+// const PRODUCTION_API_BASE_URL = 'http://127.0.0.1:8000/api/';
 
 const devOverride = (value?: string): string | undefined => (import.meta.env.DEV && value?.trim()) || undefined;
 
