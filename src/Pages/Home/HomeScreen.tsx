@@ -9,10 +9,13 @@ import WelcomeModal from './WelcomeModal';
 import BusinessHours from './BusinessHours';
 import { useWelcomeModal } from './useWelcomeModal';
 import { STORAGE_KEYS, HOME_URLS, CONTENT } from './homeConstants';
+import { useSeoPage } from '../../hooks/useSeoPage';
+import SeoContent from '../../Component/SeoContent/SeoContent';
 import './HomeScreen.css';
 
 const HomeScreen: FC = () => {
   const navigate = useNavigate();
+  const seoPage = useSeoPage('home');
   const { showModal, closeModal, monthlySpecialUrl } = useWelcomeModal(STORAGE_KEYS.HOME_MODAL_SHOWN);
   return (
     <div className="home-screen">
@@ -28,7 +31,7 @@ const HomeScreen: FC = () => {
         <div className="row">
           <div className="col-md-6 bg-240 d-flex align-items-center justify-content-center mb-2">
             <div className="text-center py-2 px-5">
-              <h1>{CONTENT.WHO_WE_ARE.TITLE}</h1>
+              <h1>{seoPage?.h1 || 'Day Spa in Langford, BC'}</h1>
               <h5 className="mt-2">{CONTENT.WHO_WE_ARE.SUBTITLE}</h5>
               <p className="who-we-are">{CONTENT.WHO_WE_ARE.DESCRIPTION}</p>
             </div>
@@ -106,6 +109,8 @@ const HomeScreen: FC = () => {
       </div>
 
       <BusinessHours />
+
+      <SeoContent page={seoPage} />
 
       <Footer />
     </div>

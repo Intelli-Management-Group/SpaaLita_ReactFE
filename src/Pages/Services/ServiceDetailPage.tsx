@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import BookNowButton from '../../Component/BookNowButton/BookNowButton';
 import { getServicesByName } from '../../Services/SpaServices';
 import type { ServiceDetail } from './ServicesConstants';
+import { useSeoPage } from '../../hooks/useSeoPage';
+import SeoContent from '../../Component/SeoContent/SeoContent';
 import './globalServices.css';
 
 interface ServiceData {
@@ -21,6 +23,8 @@ const decodeHtml = (html: string) =>
 
 const ServiceDetailPage: FC<{ service: ServiceDetail }> = ({ service }) => {
     const [details, setDetails] = useState<ServiceData>();
+    const seoSlug = service.path.split('/').filter(Boolean)[0];
+    const seoPage = useSeoPage(seoSlug);
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -58,7 +62,7 @@ const ServiceDetailPage: FC<{ service: ServiceDetail }> = ({ service }) => {
                         </figure>
                     </div>
 
-                    <h1 className="wp-block-heading text-center my-5">{service.title}</h1>
+                    <h1 className="wp-block-heading text-center my-5">{seoPage?.h1 || service.title}</h1>
 
                     <div className="page-description my-4">
                         {details?.serviceDescription && (
@@ -67,6 +71,7 @@ const ServiceDetailPage: FC<{ service: ServiceDetail }> = ({ service }) => {
                     </div>
                 </div>
             </div>
+            <SeoContent page={seoPage} />
         </div>
     );
 };
