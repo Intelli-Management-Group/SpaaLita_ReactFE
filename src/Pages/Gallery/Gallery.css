@@ -99,6 +99,15 @@
     width: 100%;
 }
 
+.custom-image-gallery:fullscreen .image-gallery-slide img,
+.custom-image-gallery.fullscreen-modal .image-gallery-slide img {
+    height: 100vh;
+    max-height: 100vh !important;
+    max-width: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
 .custom-image-gallery .image-gallery-thumbnail img {
     border-radius: 5px;
     height: 80px;
