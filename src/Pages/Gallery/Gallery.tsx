@@ -93,7 +93,7 @@ const Gallery = () => {
                         </nav>
                     )}
                     useBrowserFullscreen={true}
-                    autoPlay={false}
+                    autoPlay={true}
                     slideInterval={4000}
                     slideDuration={450}
                     swipeThreshold={50}
