@@ -15,7 +15,7 @@ export const PRODUCT_IMAGE_DIMENSIONS = {
 // Spa contact details (header, footer, contact section)
 export const CONTACT_INFO = {
     ADDRESS: '101-745 Goldstream Ave,Victoria,BC,V9B 2X4',
-    EMAIL: 'spaalitaoffice@shaw.ca',
+    EMAIL: 'info@spaalita.ca',
     PHONE: '(250) 478-2252',
 } as const;
 
