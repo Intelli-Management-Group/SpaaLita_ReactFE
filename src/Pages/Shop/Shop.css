@@ -8,3 +8,28 @@
   text-decoration: line-through;
   color: #888;
 }
+
+.shop ul.products.columns-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 2rem;
+}
+
+.shop ul.products.columns-3 > li {
+  float: none;
+  margin-bottom: 0;
+  max-width: none;
+  width: auto;
+}
+
+@media (max-width: 991px) {
+  .shop ul.products.columns-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .shop ul.products.columns-3 {
+    grid-template-columns: 1fr;
+  }
+}
