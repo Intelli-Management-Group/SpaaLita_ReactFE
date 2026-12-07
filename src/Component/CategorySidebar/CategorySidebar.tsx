@@ -76,13 +76,19 @@ interface CategorySidebarProps {
     selectedId: string | null;
     /** Label of the entry that clears the filter, e.g. "All Products" */
     allLabel: string;
+    showAllCategory?: boolean;
 }
 
 /**
  * "Categories" sidebar of the Shop and Gift Card pages. Only categories that
  * contain items are listed; selecting one sets ?category={id} on the page.
  */
-const CategorySidebar: FC<CategorySidebarProps> = ({ fetchCategories, selectedId, allLabel }) => {
+const CategorySidebar: FC<CategorySidebarProps> = ({
+    fetchCategories,
+    selectedId,
+    allLabel,
+    showAllCategory = true,
+}) => {
     const [categories, setCategories] = useState<CatalogCategory[]>([]);
     const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
     // Small screens show the list on demand, above the products
@@ -143,18 +149,20 @@ const CategorySidebar: FC<CategorySidebarProps> = ({ fetchCategories, selectedId
                 className={`bapf_body catalog-categories__body${isOpenOnMobile ? ' is-open' : ''}`}
             >
                 <ul className="catalog-categories__list">
-                    <li className="catalog-categories__item">
-                        <div className="catalog-categories__row">
-                            <Link
-                                to={categoryLink(null)}
-                                className={`catalog-categories__link${selectedId === null ? ' is-active' : ''}`}
-                                aria-current={selectedId === null ? 'page' : undefined}
-                                onClick={closeOnMobile}
-                            >
-                                {allLabel}
-                            </Link>
-                        </div>
-                    </li>
+                    {showAllCategory && (
+                        <li className="catalog-categories__item">
+                            <div className="catalog-categories__row">
+                                <Link
+                                    to={categoryLink(null)}
+                                    className={`catalog-categories__link${selectedId === null ? ' is-active' : ''}`}
+                                    aria-current={selectedId === null ? 'page' : undefined}
+                                    onClick={closeOnMobile}
+                                >
+                                    {allLabel}
+                                </Link>
+                            </div>
+                        </li>
+                    )}
                     {categories.map(category => (
                         <CategoryNode
                             key={category._id}

@@ -10,6 +10,7 @@ const GiftCard: FC = () => (
         fetchItems={getAllGiftCard}
         fetchCategories={getGiftCardCategories}
         allCategoriesLabel="All Gift Cards"
+        showAllCategory={false}
         itemPerPage={5}
         fallbackImage={GIFT_CARD_PLACEHOLDER}
     />

@@ -106,6 +106,7 @@ interface ProductCatalogProps {
     fetchCategories: () => Promise<ApiResponse<CatalogCategory[]>>;
     /** Sidebar entry that shows every item, e.g. "All Products" */
     allCategoriesLabel: string;
+    showAllCategory?: boolean;
     itemPerPage: number;
     fallbackImage: string;
 }
@@ -133,6 +134,7 @@ const ProductCatalog: FC<ProductCatalogProps> = ({
     fetchItems,
     fetchCategories,
     allCategoriesLabel,
+    showAllCategory = true,
     itemPerPage,
     fallbackImage,
 }) => {
@@ -213,6 +215,7 @@ const ProductCatalog: FC<ProductCatalogProps> = ({
                         fetchCategories={fetchCategories}
                         selectedId={category}
                         allLabel={allCategoriesLabel}
+                        showAllCategory={showAllCategory}
                     />
                 </div>
                 <div className="col-md-9">
