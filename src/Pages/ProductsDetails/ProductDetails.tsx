@@ -13,6 +13,7 @@ import { getProductPricing } from '../../utils/productPricing';
 import '../../Component/AddToCartMessage/AddToCartMessage.css';
 
 interface Category {
+    _id: string;
     name: string;
     slug: string;
 }
@@ -124,8 +125,8 @@ const ProductDetails: FC = () => {
     const isLastProduct = currentIndex === currentDataArray.length - 1;
 
     const handleShopClick = useCallback(() => {
-        navigate('/shop');
-    }, [navigate]);
+        navigate(isGiftCardSource ? '/giftcard' : '/shop');
+    }, [isGiftCardSource, navigate]);
 
     const handleProductClick = useCallback((product: RelatedProduct) => {
         navigate(`/product/${product.id}`, {
@@ -245,6 +246,7 @@ const ProductDetails: FC = () => {
 
     const mainCategory = productData.categories?.[0];
     const subCategory = productData.categories?.[1];
+    const listingPath = isGiftCardSource ? '/giftcard' : '/shop';
 
     const { salePrice, regularPrice } = getProductPricing(productData);
 
@@ -252,7 +254,7 @@ const ProductDetails: FC = () => {
         <div className="container py-5">
             <nav className="woocommerce-breadcrumb" aria-label="Breadcrumb">
                 <span onClick={handleShopClick} style={{ cursor: 'pointer' }}>
-                    Shop
+                    {isGiftCardSource ? 'Gift Card' : 'Shop'}
                 </span>
 
                 {mainCategory && (
@@ -260,7 +262,7 @@ const ProductDetails: FC = () => {
                         &nbsp;/&nbsp;
                         <span
                             style={{ cursor: 'pointer' }}
-                            onClick={() => navigate(`/category/${mainCategory.slug}`)}
+                            onClick={() => navigate(`${listingPath}?category=${encodeURIComponent(mainCategory._id)}`)}
                         >
                             {mainCategory.name}
                         </span>
@@ -273,7 +275,7 @@ const ProductDetails: FC = () => {
                         <span
                             style={{ cursor: 'pointer' }}
                             onClick={() =>
-                                navigate(`/category/${mainCategory?.slug}/${subCategory.slug}`)
+                                navigate(`${listingPath}?category=${encodeURIComponent(subCategory._id)}`)
                             }
                         >
                             {subCategory.name}
