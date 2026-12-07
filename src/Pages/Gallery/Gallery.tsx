@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react';
 import type { MouseEventHandler } from 'react';
 import ImageGallery from 'react-image-gallery';
 import 'react-image-gallery/styles/css/image-gallery.css';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import PinterestIcon from '@mui/icons-material/Pinterest';
 import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -68,6 +72,25 @@ const Gallery = () => {
                     )}
                     renderFullscreenButton={(onClick: NavHandler) => (
                         <OpenInFullIcon className="fullScreenButton" onClick={onClick} />
+                    )}
+                    renderCustomControls={() => (
+                        <nav className="gallery-social-links" aria-label="Social media">
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                <FacebookIcon />
+                            </a>
+                            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                <TwitterIcon />
+                            </a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <LinkedInIcon />
+                            </a>
+                            <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                                <PinterestIcon />
+                            </a>
+                            <a href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer" aria-label="Tumblr">
+                                <span aria-hidden="true">t</span>
+                            </a>
+                        </nav>
                     )}
                     useBrowserFullscreen={true}
                     autoPlay={false}
