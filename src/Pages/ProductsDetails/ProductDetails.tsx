@@ -22,6 +22,7 @@ interface Product {
     productName: string;
     description?: string;
     short_description?: string;
+    availableOptions?: string[];
     sku?: string;
     price?: number | string;
     regular_price?: number | string;
@@ -50,6 +51,7 @@ const ProductDetails: FC = () => {
     const [selectedImageIndex, setSelectedImageIndex] = useState<number>(0);
     const [isAddedToCart, setIsAddedToCart] = useState<boolean>(false);
     const [quantity, setQuantity] = useState(1);
+    const [selectedOption, setSelectedOption] = useState('');
     const [loading, setLoading] = useState(!currentProduct);
     const [error, setError] = useState(false);
     const [relatedProducts, setRelatedProducts] = useState<RelatedProduct[]>([]);
@@ -108,6 +110,7 @@ const ProductDetails: FC = () => {
 
     useEffect(() => {
         setIsAddedToCart(false);
+        setSelectedOption('');
     }, [itemName]);
 
     // Product list from the shop page (empty when the product link is opened directly)
@@ -153,11 +156,14 @@ const ProductDetails: FC = () => {
     }, [currentIndex, currentDataArray, navigateToProduct]);
 
     const addProductToCart = useCallback(
-        (product: Product, qty: number) => {
+        (product: Product, qty: number, option?: string) => {
+            const productId = product._id?.toString() || '';
             dispatch(
                 addToCart({
-                    id: product._id?.toString() || '',
-                    name: product.productName,
+                    id: option ? `${productId}::${encodeURIComponent(option)}` : productId,
+                    productId,
+                    ...(option && { option }),
+                    name: option ? `${product.productName} - ${option}` : product.productName,
                     price: getProductPricing(product).price,
                     qty,
                     image:
@@ -194,9 +200,11 @@ const ProductDetails: FC = () => {
 
             if (!productData) return;
 
-            addProductToCart(productData, quantity);
+            if ((productData.availableOptions?.length ?? 0) > 1 && !selectedOption) return;
+
+            addProductToCart(productData, quantity, selectedOption || undefined);
         },
-        [productData, quantity, addProductToCart]
+        [productData, quantity, selectedOption, addProductToCart]
     );
 
     const handleViewCart = useCallback(() => {
@@ -338,8 +346,37 @@ const ProductDetails: FC = () => {
                                 )}
                             </p>
 
-
                             <form className="cart" onSubmit={handleFormSubmit} method="post" encType="multipart/form-data" id="fpf-add-to-cart-form">
+                                {(productData.availableOptions?.length ?? 0) > 1 && (
+                                    <div className="mb-3">
+                                        <label className="form-label" htmlFor="available-options">
+                                            {productData.productName}
+                                        </label>
+                                        <div className="d-flex align-items-center gap-2">
+                                            <select
+                                                id="available-options"
+                                                className="form-select"
+                                                value={selectedOption}
+                                                onChange={event => setSelectedOption(event.target.value)}
+                                                required
+                                            >
+                                                <option value="">Choose an option</option>
+                                                {productData.availableOptions?.map(option => (
+                                                    <option key={option} value={option}>{option}</option>
+                                                ))}
+                                            </select>
+                                            {selectedOption && (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-link p-0 text-nowrap"
+                                                    onClick={() => setSelectedOption('')}
+                                                >
+                                                    Clear
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
                                 <div className="fpf-fields before-add-to-cart">
                                     <input type="hidden" name="_fpf_nonce" value="68f4b39d79" form="fpf-add-to-cart-form" />
                                     <input type="hidden" name="_fpf_product_id" value="273" form="fpf-add-to-cart-form" />

@@ -113,6 +113,20 @@ export const SERVICES_LIST: ServiceItem[] = [
     link: 'spa-packages/',
     backgroundClass: 'background-grey',
   },
+  {
+    title: 'BODY SCULPTING',
+    image: BodyTreatment,
+    alt: 'Body sculpting',
+    link: 'body-sculpting/',
+    backgroundClass: 'background-light',
+  },
+  {
+    title: 'CRYO SCULPTING',
+    image: BodyTreatment,
+    alt: 'Cryo sculpting',
+    link: 'cryo-sculpting/',
+    backgroundClass: 'background-grey',
+  },
 ];
 
 // One detail page per service. Content comes from the /services API (looked up
@@ -220,5 +234,27 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     bannerAlt: "Spa packages at Spa A'lita",
     bannerWidth: 318,
     bannerHeight: 318,
+  },
+  {
+    path: '/body-sculpting',
+    aliases: ['/services/body-sculpting'],
+    searchTerm: 'body-sculpting',
+    title: 'BODY SCULPTING',
+    bookNowUrl: SPAA_BOOK_NOW_URL,
+    bannerImage: BodyTreatmentBanner,
+    bannerAlt: "Body sculpting at Spa A'lita",
+    bannerWidth: 485,
+    bannerHeight: 323,
+  },
+  {
+    path: '/cryo-sculpting',
+    aliases: ['/services/cryo-sculpting'],
+    searchTerm: 'cryo-sculpting',
+    title: 'CRYO SCULPTING',
+    bookNowUrl: SPAA_BOOK_NOW_URL,
+    bannerImage: BodyTreatmentBanner,
+    bannerAlt: "Cryo sculpting at Spa A'lita",
+    bannerWidth: 485,
+    bannerHeight: 323,
   },
 ];

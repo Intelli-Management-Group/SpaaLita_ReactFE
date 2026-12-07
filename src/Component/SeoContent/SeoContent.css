@@ -1,0 +1,21 @@
+.seo-content {
+  max-width: 980px;
+  color: #333;
+  line-height: 1.7;
+}
+.seo-content .ai-overview,
+.seo-content .seo-section,
+.seo-content .seo-faqs {
+  margin-bottom: 2rem;
+}
+.seo-content h2 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+.seo-content h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+.seo-content p {
+  margin-bottom: 0.75rem;
+}

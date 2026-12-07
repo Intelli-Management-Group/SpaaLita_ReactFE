@@ -5,6 +5,8 @@ import ErrorMessage from '../../Component/ErrorMessage/ErrorMessage';
 import { MONTHLY_BOOK_NOW_URL } from '../../utils/constants';
 import { getAllMonthlySpecial } from '../../Services/HomeServices';
 import { resolveImageUrl } from '../../utils/apiConfig';
+import { useSeoPage } from '../../hooks/useSeoPage';
+import SeoContent from '../../Component/SeoContent/SeoContent';
 import './MonthlySpecial.css';
 
 interface MonthlySpecialItem {
@@ -15,6 +17,7 @@ interface MonthlySpecialItem {
 }
 
 const MonthlySpecial: FC = () => {
+  const seoPage = useSeoPage('monthly-specials');
   const [specialData, setSpecialData] = useState<MonthlySpecialItem | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
@@ -82,7 +85,7 @@ const MonthlySpecial: FC = () => {
 
       <div className="my-5 py-3 px-5 text-center">
         <h1 className="specials-features">
-          SPECIALS AND FEATURES
+          {seoPage?.h1 || 'SPECIALS AND FEATURES'}
         </h1>
         <h4 className="font-weight-bold">
           Experience the magic of relaxation at Spa A'lita.
@@ -99,6 +102,7 @@ const MonthlySpecial: FC = () => {
           />
         </figure>
       </figure>
+      <SeoContent page={seoPage} />
     </div>
   );
 };

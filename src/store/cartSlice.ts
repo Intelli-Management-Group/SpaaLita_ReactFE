@@ -3,6 +3,8 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 
 export interface CartItem {
     id: string;
+    productId?: string;
+    option?: string;
     name: string;
     price: number;
     qty: number;
@@ -103,7 +105,10 @@ const cartSlice = createSlice({
          */
         syncCartWithCheckout: (state, action: PayloadAction<CheckoutCart>) => {
             for (const line of action.payload.items) {
-                const item = state.items.find(item => item.id === line.productId);
+                const item = state.items.find(item =>
+                    (item.productId ?? item.id) === line.productId &&
+                    (item.option ?? null) === (line.option ?? null)
+                );
                 if (item) {
                     item.price = line.price;
                     item.name = line.name || item.name;
@@ -121,7 +126,7 @@ const cartSlice = createSlice({
 
 /** The cart as priced by the backend at checkout */
 export interface CheckoutCart {
-    items: { productId: string; name: string; price: number; qty: number }[];
+    items: { productId: string; option?: string; name: string; price: number; qty: number }[];
     subtotal: number;
     coupon: { couponCode: string; discountAmount: number; freeShippingAmount: number; totalAfterDiscount: number } | null;
     totalAmount: number;

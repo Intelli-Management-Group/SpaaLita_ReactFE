@@ -7,7 +7,7 @@ const COUPON_SHIPPING_AMOUNT = 50;
 export const buildCouponRequest = (couponCode: string, cartItems: CartItem[]) => ({
     couponCode,
     cartItems: cartItems.map(item => ({
-        productId: item.id,
+        productId: item.productId ?? item.id,
         price: item.price,
         qty: item.qty,
         category: item.category || '',
