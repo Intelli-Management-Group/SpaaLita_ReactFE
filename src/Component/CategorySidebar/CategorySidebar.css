@@ -19,6 +19,15 @@
   padding-left: 15px;
 }
 
+.catalog-categories--indented .catalog-categories__list {
+  padding-left: 15px;
+}
+
+.catalog-categories--indented .catalog-categories__children {
+  margin-left: 15px;
+  padding-left: 0;
+}
+
 .catalog-categories__row {
   display: flex;
   align-items: center;

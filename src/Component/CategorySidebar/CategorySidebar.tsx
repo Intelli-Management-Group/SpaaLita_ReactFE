@@ -77,6 +77,7 @@ interface CategorySidebarProps {
     /** Label of the entry that clears the filter, e.g. "All Products" */
     allLabel: string;
     showAllCategory?: boolean;
+    indentItems?: boolean;
 }
 
 /**
@@ -88,6 +89,7 @@ const CategorySidebar: FC<CategorySidebarProps> = ({
     selectedId,
     allLabel,
     showAllCategory = true,
+    indentItems = false,
 }) => {
     const [categories, setCategories] = useState<CatalogCategory[]>([]);
     const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
@@ -127,7 +129,7 @@ const CategorySidebar: FC<CategorySidebarProps> = ({
     if (categories.length === 0) return null;
 
     return (
-        <div className="berocket_single_filter_widget catalog-categories">
+        <div className={`berocket_single_filter_widget catalog-categories${indentItems ? ' catalog-categories--indented' : ''}`}>
             <div className="bapf_head">
                 <h3>
                     Categories

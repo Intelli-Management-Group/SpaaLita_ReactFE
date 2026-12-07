@@ -216,6 +216,7 @@ const ProductCatalog: FC<ProductCatalogProps> = ({
                         selectedId={category}
                         allLabel={allCategoriesLabel}
                         showAllCategory={showAllCategory}
+                        indentItems={source === 'shop'}
                     />
                 </div>
                 <div className="col-md-9">
