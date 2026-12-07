@@ -16,13 +16,7 @@ export const HOME_URLS = {
 } as const;
 
 export const BUSINESS_HOURS = [
-  { day: 'Monday', hours: '9:00 AM - 7:30 PM' },
-  { day: 'Tuesday', hours: '9:00 AM - 7:30 PM' },
-  { day: 'Wednesday', hours: '9:00 AM - 7:30 PM' },
-  { day: 'Thursday', hours: '9:00 AM - 7:30 PM' },
-  { day: 'Friday', hours: '9:00 AM - 7:30 PM' },
-  { day: 'Saturday', hours: '9:30 AM - 7:30 PM' },
-  { day: 'Sunday', hours: '9:30 AM - 7:30 PM' },
+  { day: 'Monday – Sunday', hours: '9:30 AM – 6:00 PM' },
 ];
 
 // Content
@@ -38,7 +32,11 @@ export const CONTENT = {
     BUTTON_TEXT: 'Purchase',
   },
   BUSINESS_HOURS: {
-    TITLE: 'REGULAR BUSINESS HOURS:',
-    NOTE: 'Please call us to inquire if you would like to schedule an appointment outside of our opening hours or on a statutory holiday.',
+    TITLE: 'REGULAR BUSINESS HOURS',
+    FLEXIBLE_TITLE: 'Flexible Appointment Hours',
+    FLEXIBLE_DESCRIPTION: 'We understand that everyone has a different schedule. Early morning and evening appointments are available upon request, with extended hours until 8:00 PM.',
+    NOTE: 'If you require an appointment outside our regular business hours or on a statutory holiday, please feel free to call or email us. We will do our best to accommodate your schedule.',
+    PHONE: '250-478-2252',
+    EMAIL: 'info@spaalita.ca',
   },
 } as const;
