@@ -61,10 +61,10 @@ const Footer: FC = () => {
         </div>
       </div>
       <div className='socialMediaDiv mb-5'>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="icon-circle">
+        <a href="https://www.instagram.com/spaalita/" target="_blank" rel="noopener noreferrer" className="icon-circle">
           <InstagramIcon fontSize="medium" />
         </a>
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="icon-circle">
+        <a href="https://www.facebook.com/spaalita/" target="_blank" rel="noopener noreferrer" className="icon-circle">
           <FacebookIcon fontSize="medium" />
         </a>
       </div>
