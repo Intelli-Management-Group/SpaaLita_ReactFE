@@ -74,14 +74,19 @@ export const buildOrderPayload = (details: CheckoutDetails, paymentMethod: Payme
     const { subtotal, items, shippingAddress, billingAddress, isUserlogin, createAccount, newsletter } = details;
 
     const payload: any = {
-        items: items.map(item => ({
-            // links the order line to the product record (only real ids are sent)
-            ...(OBJECT_ID.test(item.id) && { productId: item.id }),
-            name: item.name,
-            price: item.price,
-            qty: item.qty,
-            image: item.image,
-        })),
+        items: items.map(item => {
+            const productId = item.productId ?? item.id;
+
+            return {
+                // links the order line to the product record (only real ids are sent)
+                ...(OBJECT_ID.test(productId) && { productId }),
+                ...(item.option && { option: item.option }),
+                name: item.name,
+                price: item.price,
+                qty: item.qty,
+                image: item.image,
+            };
+        }),
         // Before discount: the backend subtracts coupon.discountAmount itself
         totalAmount: subtotal,
         shippingAddress: toOrderAddress(shippingAddress, billingAddress),
@@ -159,7 +164,7 @@ export const toKlarnaPaymentData = (billing: BillingDetails, shipping: ShippingD
 
 /** Identifies the cart contents a checkout was made for */
 export const cartFingerprint = (items: CartItem[]): string =>
-    JSON.stringify(items.map(item => [item.id, item.qty, item.price]));
+    JSON.stringify(items.map(item => [item.productId ?? item.id, item.option, item.qty, item.price]));
 
 /**
  * A Klarna checkout waiting for the customer to come back from Klarna.
