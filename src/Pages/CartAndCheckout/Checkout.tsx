@@ -623,15 +623,15 @@ const Checkout: FC = () => {
 
                                     <p className="form-row form-row-wide">
                                         <label htmlFor="shipping_giftcard">
-                                            Electronic Gift Card&nbsp;<span className="required" aria-label="required">*</span>
+                                            Email address (If buying an E-Gift Card, it will be sent here within 24 hours.)&nbsp;<span className="required" aria-label="required">*</span>
                                         </label>
                                         <input
-                                            type="text"
+                                            type="email"
                                             className="input-text form-control"
                                             id="shipping_giftcard"
                                             value={shippingDetails.giftCard}
                                             onChange={(e) => handleShippingChange('giftCard', e.target.value)}
-                                            autoComplete="off"
+                                            autoComplete="email"
                                             required
                                             aria-required="true"
                                         />
