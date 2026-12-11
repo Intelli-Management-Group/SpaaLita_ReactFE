@@ -19,3 +19,54 @@
 .seo-content p {
   margin-bottom: 0.75rem;
 }
+
+.seo-faqs h2 {
+  text-align: center;
+}
+
+.seo-faq {
+  border-bottom: 1px solid #ddd;
+}
+
+.seo-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 400;
+  list-style: none;
+}
+
+.seo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-faq summary:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 4px;
+}
+
+.seo-faq-chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border-right: 2px solid #333;
+  border-bottom: 2px solid #333;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.seo-faq[open] .seo-faq-chevron {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.seo-faq-answer {
+  padding: 0 2rem 1rem 0;
+}
+
+.seo-faq-answer p {
+  margin-bottom: 0;
+}

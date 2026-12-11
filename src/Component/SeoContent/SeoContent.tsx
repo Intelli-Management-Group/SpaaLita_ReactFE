@@ -18,10 +18,15 @@ const SeoContent: FC<{ page?: SeoPage }> = ({ page }) => {
         <div className="seo-faqs">
           <h2>Frequently Asked Questions</h2>
           {page.faqs.map((faq) => (
-            <div className="seo-faq" key={faq.question}>
-              <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
-            </div>
+            <details className="seo-faq" key={faq.question}>
+              <summary>
+                <span>{faq.question}</span>
+                <span className="seo-faq-chevron" aria-hidden="true" />
+              </summary>
+              <div className="seo-faq-answer">
+                <p>{faq.answer}</p>
+              </div>
+            </details>
           ))}
         </div>
       )}
