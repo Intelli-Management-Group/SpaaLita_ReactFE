@@ -76,7 +76,7 @@ const HomeScreen: FC = () => {
           </div>
           <div className="col-md-6 d-flex align-items-center justify-content-center">
             <div className="w-75">
-              <h1 className="font-weight-bold">{CONTENT.GIFT_CARD.TITLE}</h1>
+              <h1>{CONTENT.GIFT_CARD.TITLE}</h1>
               <h5 className="gift-card-h5 my-5">{CONTENT.GIFT_CARD.DESCRIPTION}</h5>
               <button 
                 className="round-buttton d-inline-block" 
