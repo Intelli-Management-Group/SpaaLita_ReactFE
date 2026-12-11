@@ -88,15 +88,6 @@
     overflow: hidden;
 }
 
-/* Business Hours Table */
-.business-hours-table {
-    margin: 0 auto;
-}
-
-.business-hours-table td {
-    /* padding: 0.5rem 1rem; */
-}
-
 .wp-block-image img {
     box-sizing: border-box;
     height: auto;
@@ -209,3 +200,6 @@ a:active {
     color: rgb(64, 64, 64);
     text-decoration: underline;
 }
+.custom-font-weight {
+    font-weight: 500;
+}   
