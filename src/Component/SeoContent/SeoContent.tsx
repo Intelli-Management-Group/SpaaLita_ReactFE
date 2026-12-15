@@ -8,15 +8,23 @@ const SeoContent: FC<{ page?: SeoPage }> = ({ page }) => {
   return (
     <section className="seo-content container my-5" aria-label="Spa information">
       <p className="ai-overview">{page.aiOverview}</p>
+      <div className="seo-faqs">
+        <h2>Frequently Asked Questions</h2>
+      </div>
       {page.sections.map((section) => (
-        <div className="seo-section" key={section.title}>
-          <h2>{section.title}</h2>
-          {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
+        <details className="seo-section seo-faq" key={section.title}>
+          <summary>
+            <span>{section.title}</span>
+            <span className="seo-faq-chevron" aria-hidden="true" />
+          </summary>
+          <div className="seo-faq-answer">
+            {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        </details>
       ))}
       {page.faqs.length > 0 && (
-        <div className="seo-faqs">
-          <h2>Frequently Asked Questions</h2>
+        <div className="seo-faqs ">
+          
           {page.faqs.map((faq) => (
             <details className="seo-faq" key={faq.question}>
               <summary>
