@@ -6,6 +6,7 @@ import { store, persistor } from './store/store'
 import './assets/css/bootstrap.min.css'
 import './index.css'
 import './assets/style.css'
+import './favicon'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
