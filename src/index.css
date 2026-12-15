@@ -34,3 +34,18 @@ h6 {
     z-index: 1000;
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.25) !important;
 }
+
+.related-product-image-frame {
+  width: 180px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.related-product-image-frame .wp-post-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

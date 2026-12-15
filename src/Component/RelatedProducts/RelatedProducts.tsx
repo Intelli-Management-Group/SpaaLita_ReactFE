@@ -33,17 +33,16 @@ const RelatedProducts: FC<RelatedProductsProps> = ({ products, onProductClick, c
                                     className="clickable"
                                     onClick={() => onProductClick(product)}
                                 >
-                                    <img
-                                        width={180}
-                                        height={180}
-                                        src={product.image || ImageNotFound}
-                                        className="wp-post-image"
-                                        alt={product.alt || product.productName}
-                                        decoding="async"
-                                        loading="lazy"
-                                        srcSet={product.srcSet || ''}
-                                        sizes="(max-width: 180px) 100vw, 180px"
-                                    />
+                                    <div className="related-product-image-frame">
+                                        <img
+                                            src={product.image || ImageNotFound}
+                                            className="wp-post-image"
+                                            alt={product.alt || product.productName}
+                                            decoding="async"
+                                            loading="lazy"
+                                            srcSet={product.srcSet || undefined}
+                                        />
+                                    </div>
                                 </div>
                                 <div
                                     className="product-title clickable"
