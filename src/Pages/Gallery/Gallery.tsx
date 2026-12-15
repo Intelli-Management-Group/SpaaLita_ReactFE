@@ -10,11 +10,13 @@ import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { getAllGallery } from '../../Services/GalleryServices';
+import GalleryVideo from '../../assets/video/WhatsApp Video 2026-12-15 at 4.17.57 AM.mp4';
 import './Gallery.css';
 
 interface GalleryImage {
     original: string;
     originalAlt: string;
+    isVideo?: boolean;
 }
 
 type NavHandler = MouseEventHandler<SVGSVGElement>;
@@ -29,13 +31,28 @@ const Gallery = () => {
                 const response = await getAllGallery();
 
                 if (response.success && response.data) {
-                    setImages(response.data.map((item: { url?: string }) => ({
+                    setImages([{
+                        original: GalleryVideo,
+                        originalAlt: "Spa A'lita Video",
+                        isVideo: true,
+                    }, ...response.data.map((item: { url?: string }) => ({
                         original: item.url || '',
                         originalAlt: 'Spa A\'lita Home Banner',
-                    })));
+                    }))]);
+                } else {
+                    setImages([{
+                        original: GalleryVideo,
+                        originalAlt: "Spa A'lita Video",
+                        isVideo: true,
+                    }]);
                 }
             } catch (err) {
                 console.warn(err);
+                setImages([{
+                    original: GalleryVideo,
+                    originalAlt: "Spa A'lita Video",
+                    isVideo: true,
+                }]);
             } finally {
                 setLoading(false);
             }
@@ -100,6 +117,23 @@ const Gallery = () => {
                     showNav={true}
                     indexSeparator=" of "
                     additionalClass="custom-image-gallery"
+                    renderItem={(item: GalleryImage) => item.isVideo ? (
+                        <video
+                            className="gallery-video-slide"
+                            src={item.original}
+                            controls
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            aria-label={item.originalAlt}
+                        />
+                    ) : (
+                        <img
+                            src={item.original}
+                            alt={item.originalAlt}
+                        />
+                    )}
                 />
             </div>
         </div>

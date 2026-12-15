@@ -167,6 +167,15 @@
     width: 100%;
 }
 
+.custom-image-gallery .gallery-video-slide {
+    display: block;
+    width: 100%;
+    height: 500px;
+    max-height: 500px;
+    object-fit: contain;
+    background: #000;
+}
+
 .custom-image-gallery:fullscreen .image-gallery-slide img,
 .custom-image-gallery.fullscreen-modal .image-gallery-slide img {
     height: 100vh;
@@ -174,6 +183,13 @@
     max-width: 100%;
     object-fit: cover;
     width: 100%;
+}
+
+.custom-image-gallery:fullscreen .gallery-video-slide,
+.custom-image-gallery.fullscreen-modal .gallery-video-slide {
+    height: 100vh;
+    max-height: 100vh;
+    object-fit: contain;
 }
 
 .custom-image-gallery .image-gallery-thumbnail img {

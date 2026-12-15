@@ -88,6 +88,16 @@
     overflow: hidden;
 }
 
+.business-hours-video {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 16 / 9;
+    margin: 2rem auto 0;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
 .wp-block-image img {
     box-sizing: border-box;
     height: auto;

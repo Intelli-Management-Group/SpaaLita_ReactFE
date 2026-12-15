@@ -1,4 +1,5 @@
 import { BUSINESS_HOURS, CONTENT } from './homeConstants';
+import BusinessVideo from '../../assets/video/WhatsApp Video 2026-12-15 at 4.17.57 AM.mp4';
 
 const BusinessHours = () => {
   return (
@@ -16,6 +17,16 @@ const BusinessHours = () => {
         <p>{CONTENT.BUSINESS_HOURS.NOTE}</p>
         <p className="mb-1">Phone: <a href="tel:+12504782252">{CONTENT.BUSINESS_HOURS.PHONE}</a></p>
         <p>Email: <a href={`mailto:${CONTENT.BUSINESS_HOURS.EMAIL}`}>{CONTENT.BUSINESS_HOURS.EMAIL}</a></p>
+        <video
+          className="business-hours-video"
+          src={BusinessVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          aria-label="Spa A'lita business video"
+        />
       </div>
     </div>
   );
