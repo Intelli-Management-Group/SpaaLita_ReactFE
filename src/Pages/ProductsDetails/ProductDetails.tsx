@@ -114,6 +114,10 @@ const ProductDetails: FC = () => {
         setSelectedOption('');
     }, [itemName]);
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [itemName]);
+
     // Product list from the shop page (empty when the product link is opened directly)
     const currentDataArray = useMemo(() => allProducts || [], [allProducts]);
     const currentIndex = useMemo(() =>
