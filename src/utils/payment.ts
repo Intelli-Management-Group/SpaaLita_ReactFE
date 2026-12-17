@@ -13,7 +13,8 @@ export type PaymentMethod = 'card' | 'klarna';
 // matches the production API in apiConfig.ts. Publishable keys are public, so it can be committed.
 export const stripePromise = loadStripe(
     import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ||
-    'pk_live_Hk1UYBg0xL9wwfAzON6Kq9Cj00nDIeVPFh'
+    'pk_test_NmlDMrmZwVvpFBoq20uIsHFu00MJHFLTgt'
+    // 'pk_live_Hk1UYBg0xL9wwfAzON6Kq9Cj00nDIeVPFh'
 );
 
 const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
