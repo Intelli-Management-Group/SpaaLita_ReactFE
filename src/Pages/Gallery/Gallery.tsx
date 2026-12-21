@@ -10,7 +10,7 @@ import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { getAllGallery } from '../../Services/GalleryServices';
-import GalleryVideo from '../../assets/video/WhatsApp Video 2026-12-15 at 4.17.57 AM.mp4';
+import GalleryVideo from '../../assets/video/Spaalita_new_video.mp4';
 import './Gallery.css';
 
 interface GalleryImage {

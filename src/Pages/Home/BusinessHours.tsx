@@ -1,5 +1,5 @@
 import { BUSINESS_HOURS, CONTENT } from './homeConstants';
-import BusinessVideo from '../../assets/video/WhatsApp Video 2026-12-15 at 4.17.57 AM.mp4';
+import BusinessVideo from '../../assets/video/Spaalita_new_video.mp4';
 
 const BusinessHours = () => {
   return (
