@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { MouseEventHandler } from 'react';
 import ImageGallery from 'react-image-gallery';
 import 'react-image-gallery/styles/css/image-gallery.css';
@@ -24,8 +24,6 @@ type NavHandler = MouseEventHandler<SVGSVGElement>;
 const Gallery = () => {
     const [images, setImages] = useState<GalleryImage[]>([]);
     const [loading, setLoading] = useState(true);
-    const galleryRef = useRef<{ play: () => void } | null>(null);
-
     useEffect(() => {
         const fetchGalleryItems = async () => {
             try {
@@ -75,7 +73,6 @@ const Gallery = () => {
         <div className="container-fluid gallery-container" id="gallery-section">
             <div className="image-gallery-wrapper sliders mb-5">
                 <ImageGallery
-                    ref={galleryRef}
                     items={images}
                     showBullets={true}
                     showIndex={false}
@@ -125,10 +122,10 @@ const Gallery = () => {
                             src={item.original}
                             controls
                             autoPlay
+                            loop
                             muted
                             playsInline
                             aria-label={item.originalAlt}
-                            onEnded={() => galleryRef.current?.play()}
                         />
                     ) : (
                         <img
