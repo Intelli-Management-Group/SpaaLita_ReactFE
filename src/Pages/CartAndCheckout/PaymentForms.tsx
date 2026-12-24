@@ -25,6 +25,8 @@ export type SubmitPayment = (form?: HTMLFormElement | null) => void;
 export interface PaymentFormProps extends CheckoutDetails {
     /** Receives the form's submit function, so the checkout's "Place order" button pays with it too */
     submitRef: RefObject<SubmitPayment | null>;
+    /** Loads the shipping quote again (the rate may have changed) */
+    refreshShipping: () => void;
 }
 
 /**
@@ -73,6 +75,7 @@ const useAppliedCoupon = (): AppliedCoupon | undefined => {
  */
 const useOrderPlacement = (
     details: CheckoutDetails,
+    refreshShipping: () => void,
     paymentMethod: PaymentMethod,
     initialOrder: PlacedOrder | null | (() => PlacedOrder | null) = null,
 ) => {
@@ -81,6 +84,11 @@ const useOrderPlacement = (
     const [placedOrder, setPlacedOrder] = useState<PlacedOrder | null>(initialOrder);
 
     const placeOrder = async (): Promise<PlacedOrder> => {
+        if (details.shippingAmount === null) {
+            refreshShipping();
+            throw new Error("Shipping is still being calculated. Please try again in a moment.");
+        }
+
         const payload = buildOrderPayload(details, paymentMethod, coupon);
         const key = JSON.stringify(payload);
 
@@ -91,6 +99,7 @@ const useOrderPlacement = (
         const orderResponse = await orderPlaced(payload);
 
         if (!orderResponse?.success || !orderResponse.clientSecret) {
+            if (orderResponse?.code === 'CART_CHANGED') refreshShipping();
             throw new Error(checkoutErrorMessage(orderResponse, details, dispatch));
         }
 
@@ -163,12 +172,12 @@ const usePaymentSubmit = (pay: () => Promise<boolean | void>, submitRef: RefObje
     return { submit, processing, error };
 };
 
-export const CardPaymentForm: FC<PaymentFormProps> = ({ submitRef, ...details }) => {
+export const CardPaymentForm: FC<PaymentFormProps> = ({ submitRef, refreshShipping, ...details }) => {
     const dispatch = useAppDispatch();
     const stripe = useStripe();
     const elements = useElements();
     const navigate = useNavigate();
-    const { placeOrder, forgetOrder } = useOrderPlacement(details, 'card');
+    const { placeOrder, forgetOrder } = useOrderPlacement(details, refreshShipping, 'card');
 
     const [cardComplete, setCardComplete] = useState(false);
     const [cardError, setCardError] = useState<string | null>(null);
@@ -252,10 +261,10 @@ export const CardPaymentForm: FC<PaymentFormProps> = ({ submitRef, ...details })
  * Klarna (through Stripe): creates the order, then redirects the customer to
  * Klarna, which sends them back to /checkout/order-received/:orderId.
  */
-export const KlarnaPaymentForm: FC<PaymentFormProps> = ({ submitRef, ...details }) => {
+export const KlarnaPaymentForm: FC<PaymentFormProps> = ({ submitRef, refreshShipping, ...details }) => {
     const stripe = useStripe();
     // A Klarna attempt from this tab that was not paid: retrying with the same details pays that order
-    const { placeOrder, coupon } = useOrderPlacement(details, 'klarna', pendingKlarnaCheckout.load);
+    const { placeOrder, coupon } = useOrderPlacement(details, refreshShipping, 'klarna', pendingKlarnaCheckout.load);
 
     const pay = async (): Promise<boolean> => {
         if (!stripe) return false;

@@ -145,6 +145,8 @@ const OrderReceived = () => {
 
     const subtotal: number = order.items.reduce((total: number, item: any) => total + (item.price * item.qty), 0);
     const discountAmount: number = order.coupon?.discountAmount || 0;
+    const shippingAmount: number = order.shippingAmount || 0;
+    const shippingDue: number = shippingAmount - (order.coupon?.freeShippingAmount || 0);
 
     return (
         <div className="container py-5">
@@ -244,7 +246,14 @@ const OrderReceived = () => {
                                 </tr>
                             )}
 
-                            {/* Total after discount */}
+                            {shippingAmount > 0 && (
+                                <tr className="cart-shipping">
+                                    <th>Shipping</th>
+                                    <td>{shippingDue > 0 ? `$${shippingDue.toFixed(2)}` : 'Free'}</td>
+                                </tr>
+                            )}
+
+                            {/* Total after discount and shipping */}
                             <tr className="order-total">
                                 <th>Total</th>
                                 <td>
@@ -252,7 +261,7 @@ const OrderReceived = () => {
                                         <span className="woocommerce-Price-amount amount">
                                             <bdi>
                                                 <span className="woocommerce-Price-currencySymbol">$</span>
-                                                {(subtotal - discountAmount).toFixed(2)}
+                                                {(subtotal - discountAmount + shippingDue).toFixed(2)}
                                             </bdi>
                                         </span>
                                     </strong>

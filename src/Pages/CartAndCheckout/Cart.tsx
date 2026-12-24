@@ -21,6 +21,8 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
+import ShippingRow from './ShippingRow';
+import { useShippingQuote } from './useShippingQuote';
 
 const Cart: FC = () => {
   const navigate = useNavigate();
@@ -28,7 +30,7 @@ const Cart: FC = () => {
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const cartItems = useAppSelector((state): CartItem[] => state.cart.items);
-  const { discountAmount = 0, totalAfterDiscount, appliedCoupon } = useAppSelector(state => state.cart);
+  const { discountAmount = 0, appliedCoupon } = useAppSelector(state => state.cart);
 
   const [couponCode, setCouponCode] = useState<string>('');
   const [isApplyingCoupon, setIsApplyingCoupon] = useState<boolean>(false);
@@ -62,6 +64,9 @@ const Cart: FC = () => {
   const cartTotal = useMemo((): number => {
     return cartItems.reduce((total, item) => total + item.price * item.qty, 0);
   }, [cartItems]);
+
+  const { quote: shippingQuote, error: shippingError, refreshShipping } = useShippingQuote(cartItems, appliedCoupon);
+  const orderTotal = Math.max(0, cartTotal - discountAmount) + (shippingQuote?.amountDue ?? 0);
 
   // Sync coupon input with applied coupon
   useEffect(() => {
@@ -262,11 +267,13 @@ const Cart: FC = () => {
                   </tr>
                 )}
 
+                <ShippingRow quote={shippingQuote} error={shippingError} onRetry={refreshShipping} />
+
                 <tr className="order-total">
                   <th scope="row">Total</th>
                   <td data-title="Total">
                     <strong>
-                      <span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol">$</span>{totalAfterDiscount ? totalAfterDiscount.toFixed(2) : cartTotal.toFixed(2)}</bdi></span>
+                      <span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol">$</span>{orderTotal.toFixed(2)}</bdi></span>
                     </strong>
                   </td>
                 </tr>

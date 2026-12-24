@@ -31,6 +31,8 @@ export interface ShippingDetails {
 /** What the customer entered at checkout */
 export interface CheckoutDetails {
     subtotal: number;
+    /** Shipping the customer was shown; null while it is being calculated */
+    shippingAmount: number | null;
     items: CartItem[];
     shippingAddress: ShippingDetails;
     billingAddress: BillingDetails;
@@ -71,7 +73,7 @@ const toOrderAddress = (address: Partial<BillingDetails & ShippingDetails>, cont
 
 /** Body of POST /orders */
 export const buildOrderPayload = (details: CheckoutDetails, paymentMethod: PaymentMethod, coupon?: AppliedCoupon) => {
-    const { subtotal, items, shippingAddress, billingAddress, isUserlogin, createAccount, newsletter } = details;
+    const { subtotal, shippingAmount, items, shippingAddress, billingAddress, isUserlogin, createAccount, newsletter } = details;
 
     const payload: any = {
         items: items.map(item => {
@@ -89,6 +91,7 @@ export const buildOrderPayload = (details: CheckoutDetails, paymentMethod: Payme
         }),
         // Before discount: the backend subtracts coupon.discountAmount itself
         totalAmount: subtotal,
+        shippingAmount: shippingAmount ?? 0,
         shippingAddress: toOrderAddress(shippingAddress, billingAddress),
         billingAddress: toOrderAddress(billingAddress, billingAddress),
         paymentMethod,

@@ -111,6 +111,22 @@ export const getRelatedProducts = async (id: string) => {
   }
 };
 
+// Shipping
+
+export interface ShippingQuote {
+  shippingAmount: number;      // the flat rate, 0 when nothing in the cart is shipped
+  freeShippingAmount: number;  // waived by a free-shipping coupon
+  amountDue: number;
+}
+
+export const getShippingQuote = async (productIds: string[], couponCode?: string): Promise<ApiResponse<ShippingQuote>> => {
+  try {
+    return await requests.post('/shipping/quote', { productIds, couponCode });
+  } catch (error) {
+    return toErrorResult(error, 'Failed to calculate shipping');
+  }
+};
+
 // Coupons
 
 export const applyCoupon = async (data: unknown) => {

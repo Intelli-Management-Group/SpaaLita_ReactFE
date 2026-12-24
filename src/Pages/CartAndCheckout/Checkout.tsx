@@ -14,6 +14,8 @@ import { buildCouponRequest, toAppliedCoupon } from '../../utils/coupon';
 import { stripePromise, type PaymentMethod } from '../../utils/payment';
 import { cartFingerprint, pendingKlarnaCheckout, type BillingDetails, type ShippingDetails } from './checkoutData';
 import { CardPaymentForm, KlarnaPaymentForm, type SubmitPayment } from './PaymentForms';
+import ShippingRow from './ShippingRow';
+import { useShippingQuote } from './useShippingQuote';
 
 interface LoginData {
     username: string;
@@ -104,6 +106,9 @@ const Checkout: FC = () => {
         return cartItems.reduce((total, item) => total + item.price * item.qty, 0);
     }, [cartItems]);
 
+    const { quote: shippingQuote, error: shippingError, refreshShipping } = useShippingQuote(cartItems, appliedCoupon);
+    const orderTotal = Math.max(0, cartTotal - discountAmount) + (shippingQuote?.amountDue ?? 0);
+
     useEffect(() => {
         // keeps the details of a resumed Klarna checkout
         if (user && !resumedKlarna) {
@@ -154,6 +159,8 @@ const Checkout: FC = () => {
     // Shared by the card and Klarna payment forms
     const paymentFormProps = {
         subtotal: cartTotal,
+        shippingAmount: shippingQuote?.amountDue ?? null,
+        refreshShipping,
         items: cartItems,
         shippingAddress: shippingDetails,
         billingAddress: billingDetails,
@@ -717,7 +724,9 @@ const Checkout: FC = () => {
                                                 </tr>
                                             )}
 
-                                            {/* Total after discount */}
+                                            <ShippingRow quote={shippingQuote} error={shippingError} onRetry={refreshShipping} />
+
+                                            {/* Total after discount and shipping */}
                                             <tr className="order-total">
                                                 <th>Total</th>
                                                 <td>
@@ -725,7 +734,7 @@ const Checkout: FC = () => {
                                                         <span className="woocommerce-Price-amount amount">
                                                             <bdi>
                                                                 <span className="woocommerce-Price-currencySymbol">$</span>
-                                                                {(cartTotal - discountAmount).toFixed(2)}
+                                                                {orderTotal.toFixed(2)}
                                                             </bdi>
                                                         </span>
                                                     </strong>

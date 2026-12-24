@@ -23,6 +23,11 @@ const OrderDetails: FC = () => {
         <div className="order-details">
             <h2>Order #{order._id}</h2>
             <p>Status: {order.status}</p>
+            {order.shippingAmount > 0 && (
+                <p>Shipping: {order.shippingAmount > (order.coupon?.freeShippingAmount || 0)
+                    ? `$${(order.shippingAmount - (order.coupon?.freeShippingAmount || 0)).toFixed(2)}`
+                    : 'Free'}</p>
+            )}
             <p>Total: ${order.totalAmount?.toFixed(2)} for {order.items.length} item{order.items.length > 1 ? "s" : ""}</p>
 
             <div className="order-addresses-row" style={{ display: 'flex', gap: '2rem' }}>

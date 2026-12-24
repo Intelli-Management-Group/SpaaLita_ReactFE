@@ -1,8 +1,5 @@
 import type { CartItem } from '../store/cartSlice';
 
-// Shipping amount sent with every coupon check (no dynamic shipping yet)
-const COUPON_SHIPPING_AMOUNT = 50;
-
 /** Request body of the /coupon/apply endpoint */
 export const buildCouponRequest = (couponCode: string, cartItems: CartItem[]) => ({
     couponCode,
@@ -12,7 +9,8 @@ export const buildCouponRequest = (couponCode: string, cartItems: CartItem[]) =>
         qty: item.qty,
         category: item.category || '',
     })),
-    shippingAmount: COUPON_SHIPPING_AMOUNT,
+    // Shipping is quoted separately (see useShippingQuote)
+    shippingAmount: 0,
 });
 
 /** applyCouponToCart payload from a successful /coupon/apply response */
