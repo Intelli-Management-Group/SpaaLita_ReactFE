@@ -25,7 +25,7 @@ export type SubmitPayment = (form?: HTMLFormElement | null) => void;
 export interface PaymentFormProps extends CheckoutDetails {
     /** Receives the form's submit function, so the checkout's "Place order" button pays with it too */
     submitRef: RefObject<SubmitPayment | null>;
-    /** Loads the shipping quote again (the rate may have changed) */
+    /** Loads the shipping and tax quotes again (rates may have changed) */
     refreshShipping: () => void;
 }
 
@@ -87,6 +87,10 @@ const useOrderPlacement = (
         if (details.shippingAmount === null) {
             refreshShipping();
             throw new Error("Shipping is still being calculated. Please try again in a moment.");
+        }
+
+        if (details.taxAmount === null) {
+            throw new Error("Tax is still being calculated. Please try again in a moment.");
         }
 
         const payload = buildOrderPayload(details, paymentMethod, coupon);

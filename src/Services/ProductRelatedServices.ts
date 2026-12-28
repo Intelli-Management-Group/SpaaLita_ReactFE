@@ -127,6 +127,30 @@ export const getShippingQuote = async (productIds: string[], couponCode?: string
   }
 };
 
+// Tax
+
+export interface TaxQuote {
+  taxAmount: number;           // GST/HST plus PST/QST, 0 when nothing in the cart is taxed
+  taxRate: number | null;      // percent
+  taxProvince: string | null;
+  taxes: { name: string; rate: number; amount: number }[];  // GST/HST and PST/QST
+}
+
+export interface TaxQuoteRequest {
+  items: { productId: string; qty: number; option?: string }[];
+  coupon?: { code: string };
+  shippingAddress: { state: string; country: string };
+  billingAddress: { state: string; country: string };
+}
+
+export const getTaxQuote = async (data: TaxQuoteRequest): Promise<ApiResponse<TaxQuote>> => {
+  try {
+    return await requests.post('/tax/quote', data);
+  } catch (error) {
+    return toErrorResult(error, 'Failed to calculate tax');
+  }
+};
+
 // Coupons
 
 export const applyCoupon = async (data: unknown) => {

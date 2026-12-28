@@ -16,6 +16,8 @@ import { cartFingerprint, pendingKlarnaCheckout, type BillingDetails, type Shipp
 import { CardPaymentForm, KlarnaPaymentForm, type SubmitPayment } from './PaymentForms';
 import ShippingRow from './ShippingRow';
 import { useShippingQuote } from './useShippingQuote';
+import TaxRow from './TaxRow';
+import { useTaxQuote } from './useTaxQuote';
 
 interface LoginData {
     username: string;
@@ -107,7 +109,8 @@ const Checkout: FC = () => {
     }, [cartItems]);
 
     const { quote: shippingQuote, error: shippingError, refreshShipping } = useShippingQuote(cartItems, appliedCoupon);
-    const orderTotal = Math.max(0, cartTotal - discountAmount) + (shippingQuote?.amountDue ?? 0);
+    const { quote: taxQuote, error: taxError, refreshTax } = useTaxQuote(cartItems, appliedCoupon, shippingDetails, billingDetails);
+    const orderTotal = Math.max(0, cartTotal - discountAmount) + (shippingQuote?.amountDue ?? 0) + (taxQuote?.taxAmount ?? 0);
 
     useEffect(() => {
         // keeps the details of a resumed Klarna checkout
@@ -160,7 +163,12 @@ const Checkout: FC = () => {
     const paymentFormProps = {
         subtotal: cartTotal,
         shippingAmount: shippingQuote?.amountDue ?? null,
-        refreshShipping,
+        // On a quote error the backend's own checks explain what is wrong
+        taxAmount: taxQuote?.taxAmount ?? (taxError ? 0 : null),
+        refreshShipping: () => {
+            refreshShipping();
+            refreshTax();
+        },
         items: cartItems,
         shippingAddress: shippingDetails,
         billingAddress: billingDetails,
@@ -725,6 +733,7 @@ const Checkout: FC = () => {
                                             )}
 
                                             <ShippingRow quote={shippingQuote} error={shippingError} onRetry={refreshShipping} />
+                                            <TaxRow quote={taxQuote} error={taxError} onRetry={refreshTax} />
 
                                             {/* Total after discount and shipping */}
                                             <tr className="order-total">

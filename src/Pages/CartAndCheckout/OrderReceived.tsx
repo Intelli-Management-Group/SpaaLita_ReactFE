@@ -147,6 +147,7 @@ const OrderReceived = () => {
     const discountAmount: number = order.coupon?.discountAmount || 0;
     const shippingAmount: number = order.shippingAmount || 0;
     const shippingDue: number = shippingAmount - (order.coupon?.freeShippingAmount || 0);
+    const taxAmount: number = order.taxAmount || 0;
 
     return (
         <div className="container py-5">
@@ -253,7 +254,14 @@ const OrderReceived = () => {
                                 </tr>
                             )}
 
-                            {/* Total after discount and shipping */}
+                            {taxAmount > 0 && (
+                                <tr className="tax-total">
+                                    <th>Tax{order.taxRate ? ` (${order.taxRate}%)` : ''}</th>
+                                    <td>${taxAmount.toFixed(2)}</td>
+                                </tr>
+                            )}
+
+                            {/* Total after discount, shipping and tax */}
                             <tr className="order-total">
                                 <th>Total</th>
                                 <td>
@@ -261,7 +269,7 @@ const OrderReceived = () => {
                                         <span className="woocommerce-Price-amount amount">
                                             <bdi>
                                                 <span className="woocommerce-Price-currencySymbol">$</span>
-                                                {(subtotal - discountAmount + shippingDue).toFixed(2)}
+                                                {(subtotal - discountAmount + shippingDue + taxAmount).toFixed(2)}
                                             </bdi>
                                         </span>
                                     </strong>

@@ -129,6 +129,7 @@ export interface CheckoutCart {
     items: { productId: string; option?: string; name: string; price: number; qty: number }[];
     subtotal: number;
     shippingAmount?: number;
+    taxAmount?: number;
     coupon: { couponCode: string; discountAmount: number; freeShippingAmount: number; totalAfterDiscount: number } | null;
     totalAmount: number;
 }

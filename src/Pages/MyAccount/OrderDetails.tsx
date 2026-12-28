@@ -28,6 +28,7 @@ const OrderDetails: FC = () => {
                     ? `$${(order.shippingAmount - (order.coupon?.freeShippingAmount || 0)).toFixed(2)}`
                     : 'Free'}</p>
             )}
+            {order.taxAmount > 0 && <p>Tax: ${order.taxAmount.toFixed(2)}</p>}
             <p>Total: ${order.totalAmount?.toFixed(2)} for {order.items.length} item{order.items.length > 1 ? "s" : ""}</p>
 
             <div className="order-addresses-row" style={{ display: 'flex', gap: '2rem' }}>
