@@ -49,8 +49,7 @@ const MyAccount: FC = () => {
                                     </li>
                                 ))}
                                 <li>
-                                    {/* ProtectedRoute sends the logged-out user to the home page */}
-                                    <span onClick={() => dispatch(logout())} className="logout-link">Logout</span>
+                                    <span onClick={() => { dispatch(logout()); navigate('/'); }} className="logout-link">Logout</span>
                                 </li>
                             </ul>
                         </nav>

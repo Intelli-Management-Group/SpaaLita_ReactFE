@@ -1,17 +1,17 @@
 import type { ReactElement } from 'react';
-import { Navigate } from 'react-router-dom';
 import { useAppSelector } from '../../store/hooks';
+import Login from '../../Pages/MyAccount/Login';
 
 interface Props {
   children: ReactElement;
 }
 
-// Renders its children only for a logged-in user; everyone else goes to the home page
+// Renders its children only for a logged-in user; everyone else gets the login form
 const ProtectedRoute = ({ children }: Props) => {
   const isLoggedIn = useAppSelector((state) => state.auth.isLoggedIn);
 
   if (!isLoggedIn) {
-    return <Navigate to="/" replace />;
+    return <Login />;
   }
 
   return children;

@@ -67,9 +67,9 @@ describe('App routing', () => {
         }
     });
 
-    it.each(['/my-account', '/my-account/orders'])('sends a logged-out visitor of %s home', (url) => {
-        expect(visit(url).page()).toBe('home');
-        expect(window.location.pathname).toBe('/');
+    it.each(['/my-account', '/my-account/orders'])('asks a logged-out visitor of %s to log in', (url) => {
+        expect(visit(url).getByRole('button', { name: 'Login' })).toBeTruthy();
+        expect(window.location.pathname).toBe(url);
     });
 
     it.each(['/my-account', '/my-account/orders'])('shows %s to a logged-in user', (url) => {
